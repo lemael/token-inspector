@@ -39,8 +39,11 @@ jobs:
         RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
       run: |
         # Installer Railway CLI
-        npm install -g @railway/cli
+        npm install -g @railway/cli --allow-scripts=@railway/cli
+
+        # Afficher la version Railway CLI
+        railway --version
 
         # Deploy
-        railway up
+        railway up --detach
       working-directory: .
