@@ -42,5 +42,5 @@ USER appuser
 HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
     CMD python -c "import sys; sys.exit(0)" || exit 1
 
-# Lancer l'application
-CMD ["python", "test_tokens.py"]
+# Lancer les tests de sécurité
+CMD ["python", "simple_security_test.py"]
