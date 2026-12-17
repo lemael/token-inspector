@@ -40,6 +40,15 @@ TOKEN_INTROSPECTION_URL=http://localhost:8000/oauth/introspect
 SECRET_KEY="votre-cle-secrete"  # MÊME CLÉ que le serveur!
 ```
 
+## 🚂 Déploiement Railway
+
+Dans les paramètres GitHub du dépôt, sous **Secrets and variables → Actions** :
+
+- Ajouter le secret `RAILWAY_TOKEN` avec un token de projet Railway pour l'environnement cible.
+- Ajouter la variable `RAILWAY_SERVICE` avec le nom ou l'identifiant du service Railway cible.
+
+Configurer également `SECRET_KEY` dans les variables du service Railway. Le déploiement est lancé après un push sur `main`.
+
 ## 📂 Fichiers
 
 ```
