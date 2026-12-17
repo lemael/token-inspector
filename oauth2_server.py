@@ -4,7 +4,7 @@ Token Inspector devient le serveur OAuth2 d'introspection
 Remplace TOKEN_INTROSPECTION_URL par http://localhost:8000/oauth/introspect
 """
 
-from fastapi import FastAPI, HTTPException, status
+from fastapi import FastAPI, HTTPException, status, Form
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from typing import Optional, Dict, Any
@@ -52,14 +52,14 @@ class IntrospectionResponse(BaseModel):
 # ============ ENDPOINT D'INTROSPECTION OAUTH2 ============
 
 @app.post("/oauth/introspect", response_model=IntrospectionResponse)
-async def introspect_token(request: IntrospectionRequest) -> IntrospectionResponse:
+async def introspect_token(
+    token: str = Form(...),
+    token_type_hint: Optional[str] = Form(default="access_token")
+) -> IntrospectionResponse:
     """
     🔐 Endpoint d'introspection OAuth2 standard (RFC 7662).
 
-    C'est ce que tu mettras dans TOKEN_INTROSPECTION_URL de ton backend.
-
-    Usage dans ton backend:
-        TOKEN_INTROSPECTION_URL = "http://localhost:8000/oauth/introspect"
+    Accepte les paramètres en form-data (standard OAuth2).
 
     Exemple cURL:
         curl -X POST http://localhost:8000/oauth/introspect \
@@ -68,7 +68,7 @@ async def introspect_token(request: IntrospectionRequest) -> IntrospectionRespon
     """
 
     # Valider le token
-    is_valid, payload, error = validator.validate(request.token)
+    is_valid, payload, error = validator.validate(token)
 
     if not is_valid:
         # Retourner inactive si le token est invalide
