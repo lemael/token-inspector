@@ -33,10 +33,11 @@ env/
 *.swo
 *~
 
-# Environment
+# Environment - SECRETS
 .env
 .env.local
 .env.*.local
+.env.production.local
 
 # Testing
 .pytest_cache/
