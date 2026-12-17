@@ -183,8 +183,12 @@ async def debug_validate(token: str) -> Dict[str, Any]:
 
 if __name__ == "__main__":
     import uvicorn
+    import os
+
+    port = int(os.getenv("PORT", "8000"))
 
     print("🚀 Token Inspector OAuth2 Introspection Server")
+    print(f"📌 Listening on port {port}")
     print("📌 Endpoints:")
     print("  POST /oauth/introspect        - Vérifier un token")
     print("  POST /oauth/token             - Générer un token")
@@ -194,4 +198,4 @@ if __name__ == "__main__":
     print("  TOKEN_INTROSPECTION_URL=http://localhost:8000/oauth/introspect")
     print("\n📚 Documentation: http://localhost:8000/docs")
 
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    uvicorn.run(app, host="0.0.0.0", port=port)
