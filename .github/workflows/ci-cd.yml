@@ -9,7 +9,7 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
-    name: Run Tests
+    name: Verify Dependencies
 
     steps:
     - uses: actions/checkout@v3
@@ -25,25 +25,5 @@ jobs:
         python -m pip install --upgrade pip
         pip install -r requirements.txt
 
-  deploy:
-    needs: test
-    runs-on: ubuntu-latest
-    name: Deploy to Railway
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-
-    steps:
-    - uses: actions/checkout@v3
-
-    - name: Deploy to Railway
-      env:
-        RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
-      run: |
-        # Installer Railway CLI
-        npm install -g @railway/cli --allow-scripts=@railway/cli
-
-        # Afficher la version Railway CLI
-        railway --version
-
-        # Deploy
-        railway up --detach
-      working-directory: .
+    - name: Verify imports
+      run: python -c "import fastapi, uvicorn, jwt, httpx; print('✅ All dependencies OK')"
