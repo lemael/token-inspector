@@ -14,7 +14,7 @@ services:
       - "8000:8000"
     volumes:
       - .:/app
-    command: python test_tokens.py
+    command: python oauth2_server.py
     networks:
       - token-network
     restart: unless-stopped
