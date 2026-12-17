@@ -17,8 +17,12 @@ class TokenConfig:
         """Charge la configuration depuis les variables d'environnement."""
         secret_key = os.getenv("SECRET_KEY", "").strip()
 
+        # Accepter une clé par défaut pour les tests CI/CD uniquement
         if not secret_key:
-            raise ValueError("❌ SECRET_KEY must be set in environment variables")
+            if os.getenv("CI") or os.getenv("GITHUB_ACTIONS"):
+                secret_key = "ci-test-key-not-for-production"
+            else:
+                raise ValueError("❌ SECRET_KEY must be set in environment variables")
 
         return cls(
             secret_key=secret_key,
