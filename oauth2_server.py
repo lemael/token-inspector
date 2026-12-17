@@ -87,9 +87,9 @@ async def introspect_token(
         aud=payload.get("aud"),
         iss=payload.get("iss"),
         jti=payload.get("jti"),
-        # Ajouter les données utilisateur
+        # Ajouter les données utilisateur (exclure les champs déjà traités)
         **{k: v for k, v in payload.items()
-           if k not in ["exp", "iat", "sub", "aud", "iss", "jti", "client_id"]}
+           if k not in ["exp", "iat", "sub", "aud", "iss", "jti", "client_id", "scope", "email", "user_id"]}
     )
 
 
